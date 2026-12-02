@@ -115,9 +115,6 @@ details { border-top: 1px solid var(--line); }
 details:last-child { border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; padding: .8rem .2rem; font-weight: 700; }
 details p { padding-inline: 1.2rem .2rem; }
-.map { margin-block: 1.4rem; }
-.map-plot { position: relative; min-height: 17rem; background-color: #e9eee4; background-image: linear-gradient(90deg, #d2ded4 1px, transparent 1px), linear-gradient(#d2ded4 1px, transparent 1px); background-size: 12.5% 25%; }
-.map-plot span { position: absolute; left: clamp(2.4rem, var(--x), calc(100% - 2.4rem)); top: var(--y); transform: translate(-50%, -50%); padding: .14rem .4rem; background: var(--forest); color: var(--light); border-radius: .24rem; font-size: .875rem; }
 .audio-note { font-size: .9rem; font-weight: 700; color: var(--muted); }
 .paper-picker, .timer-option { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
 .paper-picker select { min-width: 8rem; min-height: 44px; font: inherit; color: var(--ink); background: var(--light); border: 1px solid #7e9aaf; border-radius: .25rem; padding-inline: .55rem; }
@@ -212,5 +209,49 @@ progress { grid-column: 1 / -1; width: 100%; height: .8rem; accent-color: var(--
 .app-store-badge { display: inline-flex; border-radius: .35rem; }
 .app-store-badge img { width: 150px; height: 50px; }
 .app-store-qr { width: max-content; max-width: 100%; }
-.app-store-qr img { width: 112px; height: 112px; margin-inline: auto; }
+.app-store-qr img { width: 168px; height: auto; margin-inline: auto; }
 .app-store-qr figcaption { text-align: center; }
+
+.study-reading { max-width: 68rem; }
+.study-reading .page-lead h1 { font-size: clamp(2.15rem, 5.3vw, 3.85rem); }
+.study-reading .app-lesson p, .study-reading .check p { max-width: 68ch; }
+.dates-grid, .study-feature-grid, .geography-layout, .chapter-layout, .guide-quick-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+}
+.study-feature-grid { row-gap: .8rem; }
+.study-feature-grid .study-image { max-width: 22rem; }
+.geography-layout { align-items: start; }
+.geography-layout .map { width: min(100%, 29rem); }
+.geography-layout .map img { border: 1px solid var(--line); }
+.geography-layout .place-list { margin: 1rem 0 .75rem; }
+.chapter-toc-desktop { display: none; }
+
+@media (max-width: 39rem) {
+    .app-store-qr img { width: 148px; }
+}
+
+@media (min-width: 52rem) {
+    .dates-grid, .study-feature-grid, .geography-layout, .guide-quick-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .geography-layout .place-list { margin-top: 0; }
+    .chapter-layout { grid-template-columns: minmax(0, 1fr) minmax(14rem, 17rem); align-items: start; }
+    .chapter-main { grid-column: 1; grid-row: 1; }
+    .chapter-main .guide-contents { display: none; }
+    .chapter-toc-desktop {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: 5.5rem;
+        max-height: calc(100vh - 7rem);
+        overflow-y: auto;
+        border-inline-start: 1px solid var(--line);
+        padding-inline: 1rem .4rem;
+    }
+    .chapter-toc-desktop h2 { font-size: 1.25rem; margin-bottom: .4rem; }
+    .chapter-toc-desktop .reference-index ul { display: block; }
+    .chapter-toc-desktop .reference-index a { min-height: 38px; padding-block: .25rem; }
+}
