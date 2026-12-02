@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://life-in-the-uk-test.com/assets/ev-1066.jpg">
   <meta name="twitter:image:alt" content="Detail from the Bayeux Tapestry">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/site.css?v=20261202-demo">
   <script src="./assets/analytics.js" data-measurement-id="G-1JL22B77L6" defer></script>
   
 </head>
@@ -39,10 +39,21 @@
           <p class="eyebrow">Independent UK citizenship test preparation</p>
           <h1>See the history.<br>Remember the facts.</h1>
           <p>Put faces to names, place events in order and use a free practice test to find your weak topics.</p>
-          <a class="button primary" href="./mock-test/">Start free practice</a>
+          <div class="hero-actions">
+            <a class="button primary" href="./mock-test/">Start free practice</a>
+            <a href="#app-demo">Watch the app demo</a>
+          </div>
           <p class="hero-note">24 questions · optional 45-minute timer</p>
         </div>
-        <figure class="hero-art app-screen"><img src="./assets/app-practice.webp" width="800" height="1739" alt="The app’s Practice screen showing a question with two answers to select"><figcaption>The app’s Practice screen showing a question with two answers to select · Life in the UK Test: Visual app</figcaption></figure>
+        <figure class="hero-demo" id="app-demo">
+          <video controls playsinline preload="none" width="800" height="1200"
+            poster="./assets/app-demo-poster.webp" aria-labelledby="app-demo-label">
+            <source src="./assets/app-demo.mp4" type="video/mp4">
+            <track kind="captions" src="./assets/app-demo.en.vtt" srclang="en" label="English">
+            <a href="./assets/app-demo.mp4">Open the app demo video</a>
+          </video>
+          <figcaption id="app-demo-label">App demo · Answer explanations, timeline and read-aloud</figcaption>
+        </figure>
       </div></section>
       <section id="topics" class="shell topics">
         <h2>Revise by topic</h2><ul class="topic-list"><li><a href="./history-timeline/"><strong>History timeline</strong><span>Put medieval, Tudor and modern events in order.</span></a></li><li><a href="./people/"><strong>People</strong><span>Match portraits to the events they belong to.</span></a></li><li><a href="./important-dates/"><strong>Important dates</strong><span>Untangle dates that are easy to confuse.</span></a></li><li><a href="./geography/"><strong>UK geography</strong><span>Place the capitals and distinguish Great Britain from the UK.</span></a></li><li><a href="./audio-study/"><strong>Audio study</strong><span>Use short scripts to practise listening and recall.</span></a></li></ul>
