@@ -191,3 +191,26 @@ progress { grid-column: 1 / -1; width: 100%; height: .8rem; accent-color: var(--
 .reference-notes dd { margin: 0; }
 .reference-notes dt:not(:first-child) { margin-top: .65rem; }
 .reference-hint { font-size: .875rem; color: var(--muted); }
+
+.guide-lead h1 { font-size: clamp(2.15rem, 5.3vw, 3.85rem); }
+.guide-lead .intro, .guide-topic > p { max-width: 68ch; }
+.guide-topic h2, main:has(.guide-lead) > section > h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.guide-chapters { margin-block: .8rem 0; padding-inline-start: 1.4rem; }
+.guide-chapters li { padding-inline-start: .45rem; }
+.guide-chapters li + li { margin-top: .95rem; }
+.guide-chapters a { display: inline-flex; min-height: 42px; align-items: center; }
+.guide-chapters p { margin: 0; }
+.guide-quick-group { margin-block: 1.35rem; max-width: 72ch; }
+.guide-quick-group h3 { margin-bottom: .45rem; }
+.guide-quick-group dl { margin: 0; }
+.guide-quick-group dt { font-weight: 700; }
+.guide-quick-group dd { margin: .1rem 0 .65rem; }
+.guide-contents { margin-block: 1.3rem; }
+.guide-contents nav { padding: .1rem .4rem .75rem; }
+.guide-footer { border-top: 1px solid var(--line); padding-top: 1rem; }
+.app-download { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.app-store-badge { display: inline-flex; border-radius: .35rem; }
+.app-store-badge img { width: 150px; height: 50px; }
+.app-store-qr { width: max-content; max-width: 100%; }
+.app-store-qr img { width: 112px; height: 112px; margin-inline: auto; }
+.app-store-qr figcaption { text-align: center; }

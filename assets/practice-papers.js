@@ -249,11 +249,17 @@ function renderResults() {
     const weakTopics = byId("weak-topics");
     const missed = [...topics].filter(([, value]) => value.missed > 0)
         .sort((a, b) => b[1].missed / b[1].total - a[1].missed / a[1].total || b[1].missed - a[1].missed);
-    const topicPaths = {
-        "History": "../history-timeline/",
-        "Dates and traditions": "../important-dates/",
-        "People": "../people/",
-        "Geography": "../geography/",
+    const guide = "../free-study-resources/";
+    const revisionLinks = {
+        "Values and civic life": [["Values and principles", guide + "values-and-principles/"]],
+        "Geography": [["What is the UK?", guide + "what-is-the-uk/"]],
+        "History": [["British history", guide + "british-history/"]],
+        "Government": [["Government, law and civic life", guide + "government-and-law/"]],
+        "Society and culture": [["Modern UK society", guide + "modern-society/"]],
+        "People": [["People gallery", "../people/"], ["British history", guide + "british-history/"],
+                   ["Modern UK society", guide + "modern-society/"]],
+        "Dates and traditions": [["Important dates", "../important-dates/"], ["British history", guide + "british-history/"],
+                                 ["UK traditions", guide + "modern-society/#christmas-easter-and-new-year"]],
     };
     if (missed.length === 0) {
         weakTopics.textContent = "All questions correct. Use the explanations to revisit any answers you guessed.";
@@ -262,10 +268,11 @@ function renderResults() {
         for (const [name, counts] of missed) {
             const item = document.createElement("li");
             item.append(`${name}: ${counts.missed} of ${counts.total} to review. `);
-            if (topicPaths[name]) {
+            for (const [index, [label, url]] of (revisionLinks[name] ?? []).entries()) {
                 const link = document.createElement("a");
-                link.href = topicPaths[name];
-                link.textContent = `Revise ${name.toLowerCase()}`;
+                link.href = url;
+                link.textContent = label;
+                if (index) item.append(" · ");
                 item.append(link);
             }
             list.append(item);
