@@ -21,6 +21,7 @@
   <meta name="twitter:image:alt" content="Detail from the Bayeux Tapestry">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/analytics.js" data-measurement-id="G-1JL22B77L6" defer></script>
   
 </head>
 <body>
@@ -48,7 +49,20 @@
   <footer class="footer"><div class="shell">
     <p>Independent study aid. This is not an official UK government service.</p>
     <nav aria-label="Footer"><a href="https://www.gov.uk/life-in-the-uk-test">Official test information on GOV.UK</a>
-    <a href="../privacy/">Privacy</a></nav>
+    <a href="../privacy/">Privacy</a>
+    <button class="quiet-button" id="analytics-preferences" type="button" aria-controls="analytics-choice" hidden>Analytics preferences</button></nav>
   </div></footer>
+  <section id="analytics-choice" class="analytics-choice" aria-labelledby="analytics-heading" hidden>
+    <div class="shell analytics-layout">
+      <div>
+        <h2 id="analytics-heading">Optional analytics</h2>
+        <p>Let us use Google Analytics to learn which pages people find useful. Your quiz answers and scores stay in this tab. <a href="../privacy/">Privacy details</a></p>
+      </div>
+      <div class="analytics-actions">
+        <button class="button secondary" id="analytics-reject" type="button">Reject analytics</button>
+        <button class="button secondary" id="analytics-accept" type="button">Allow analytics</button>
+      </div>
+    </div>
+  </section>
 </body>
 </html>
